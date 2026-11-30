@@ -1,0 +1,41 @@
+# ---------------------------------------------------------------------------
+# Per-directory hardening for the public document root
+# ---------------------------------------------------------------------------
+
+# No directory listings, index first.
+Options -Indexes
+DirectoryIndex index.php
+
+# Security headers (also enforced globally via Apache config).
+<IfModule mod_headers.c>
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set X-Frame-Options "SAMEORIGIN"
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+    Header always set X-XSS-Protection "1; mode=block"
+    Header always unset X-Powered-By
+</IfModule>
+
+# Deny every dot-file (.env, .git, .htpasswd, editor backups…).
+<FilesMatch "^\.(?!well-known$)">
+    Require all denied
+</FilesMatch>
+
+# Deny common sensitive artifacts if they ever land in the webroot.
+<FilesMatch "(?i)(^\.env|\.env\.|^\.git|composer\.(json|lock)$|\.(ini|log|sql|bak|old|sh|yml|yaml)$|~$)">
+    Require all denied
+</FilesMatch>
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Reject hidden paths at the rewrite level as a second line of defence.
+    RewriteRule "^\." - [F]
+
+    # Uploaded files must never be executed.
+    RewriteRule ^uploads/.*\.(php[0-9]?|phtml|phar)$ - [F,NC]
+</IfModule>
+
+<IfModule mod_php.c>
+    php_flag display_errors Off
+    php_flag expose_php Off
+</IfModule>
