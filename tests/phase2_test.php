@@ -84,6 +84,10 @@ final class TestRunner
 $t  = new TestRunner();
 $pdo = Database::connection();
 
+// Start the session before the CLI writes anything; PHP refuses to start it
+// once output has been produced.
+Security::startSession();
+
 echo 'Phase 2 test suite', PHP_EOL;
 echo 'PHP ', PHP_VERSION, ' | MySQL ', $pdo->query('SELECT VERSION()')->fetchColumn(), PHP_EOL;
 
@@ -444,7 +448,12 @@ $t->equals('GET /health returns 200', 200, $health['status']);
 
 $adminPath = '/' . ltrim((string) Env::get('ADMIN_PATH'), '/');
 $adminPage = http_get($adminPath);
-$t->equals('GET ' . $adminPath . ' returns 200', 200, $adminPage['status']);
+$t->equals('GET ' . $adminPath . ' redirects guests (302)', 302, $adminPage['status']);
+$t->ok(
+    'admin base redirects to the login page',
+    str_contains((string) ($adminPage['headers']['location'] ?? ''), '/login'),
+    (string) ($adminPage['headers']['location'] ?? '')
+);
 
 $t->equals('GET /admin returns 404', 404, http_get('/admin')['status']);
 $t->equals('GET /admin/login returns 404', 404, http_get('/admin/login')['status']);

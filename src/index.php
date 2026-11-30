@@ -22,8 +22,6 @@ $router = new Router(static function (string $path): void {
     view('404', ['path' => $path]);
 });
 
-$adminPath = env('ADMIN_PATH', '/manage-portal');
-
 // ---------------------------------------------------------------------------
 // Diagnostics (phase 1 acceptance page, now served by the router)
 // ---------------------------------------------------------------------------
@@ -35,12 +33,12 @@ $router->get('/', $health);
 $router->get('/health', $health);
 
 // ---------------------------------------------------------------------------
-// Admin entry point — the real path comes from .env and is unpredictable.
+// Admin panel — every route lives under the unpredictable ADMIN_PATH.
 // /admin intentionally stays a 404 so scanners cannot find the panel.
 // ---------------------------------------------------------------------------
-$router->get($adminPath, static function (): void {
-    view('admin');
-});
+require SRC_PATH . '/admin/bootstrap.php';
+
+(require SRC_PATH . '/admin/routes.php')($router);
 
 $router->get('/admin', static function (): void {
     http_response_code(404);

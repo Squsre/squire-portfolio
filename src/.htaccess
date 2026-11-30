@@ -34,6 +34,12 @@ DirectoryIndex index.php
     # Uploaded files must never be executed.
     RewriteRule ^uploads/.*\.(php[0-9]?|phtml|phar)$ - [F,NC]
 
+    # Internal code (admin controllers, core classes, views) is only ever
+    # included by the front controller. Hitting these paths directly returns
+    # 404 so the /admin directory cannot advertise itself (mod_dir would
+    # otherwise answer with a 301) and the real panel stays behind ADMIN_PATH.
+    RewriteRule ^(admin|core|views)(/|$) - [R=404,L]
+
     # Front controller: everything that is not a real file/directory is routed
     # to index.php so SEO URLs and the hidden admin path work.
     RewriteCond %{REQUEST_FILENAME} !-f
