@@ -23,6 +23,9 @@ services:
     volumes:
       - ./src:/var/www/html
       - ./.env:/var/www/.env:ro
+      - ./bin:/var/www/bin:ro
+      - ./database:/var/www/database:ro
+      - ./tests:/var/www/tests:ro
       - ./src/logs:/var/log/php
     depends_on:
       db:

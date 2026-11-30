@@ -33,6 +33,12 @@ DirectoryIndex index.php
 
     # Uploaded files must never be executed.
     RewriteRule ^uploads/.*\.(php[0-9]?|phtml|phar)$ - [F,NC]
+
+    # Front controller: everything that is not a real file/directory is routed
+    # to index.php so SEO URLs and the hidden admin path work.
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteRule ^ index.php [L,QSA]
 </IfModule>
 
 <IfModule mod_php.c>
