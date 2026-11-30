@@ -60,13 +60,21 @@ final class Settings
      */
     public static function socialLinks(): array
     {
+        $labels = [
+            'social.telegram'  => 'تلگرام',
+            'social.youtube'   => 'یوتیوب',
+            'social.instagram' => 'اینستاگرام',
+            'social.bale'      => 'بله',
+            'social.github'    => 'گیت‌هاب',
+        ];
+
         $links = [];
 
-        foreach (['social.telegram', 'social.youtube', 'social.instagram', 'social.bale', 'social.github'] as $key) {
+        foreach ($labels as $key => $label) {
             $url = self::get($key);
 
             if ($url !== '') {
-                $links[] = ['name' => $key, 'url' => $url];
+                $links[] = ['name' => $label, 'url' => $url];
             }
         }
 

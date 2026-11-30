@@ -12,57 +12,67 @@ use App\Core\Seo;
 
 $basePath = $category !== null ? '/blog/category/' . (string) $category['slug'] : '/blog';
 $pages    = max(1, (int) ceil($total / 9));
-$heading  = $category !== null ? 'دسته‌بندی: ' . (string) $category['name'] : 'وبلاگ';
+$heading  = $category !== null ? (string) $category['name'] : 'وبلاگ';
 ?>
 <nav class="breadcrumb" aria-label="مسیر صفحه">
-    <a href="/">خانه</a><span>/</span>
+    <a href="/">خانه</a><span class="sep">/</span>
     <?php if ($category !== null): ?>
-        <a href="/blog">وبلاگ</a><span>/</span><span><?= e((string) $category['name']) ?></span>
+        <a href="/blog">وبلاگ</a><span class="sep">/</span><span><?= e($heading) ?></span>
     <?php else: ?>
         <span>وبلاگ</span>
     <?php endif; ?>
 </nav>
 
-<header class="section-head">
-    <h1 class="section-title"><?= e($heading) ?></h1>
-    <span class="section-link"><?= e((string) $total) ?> مقاله</span>
-</header>
+<div class="section-head">
+    <div class="titles">
+        <h1 class="section-title"><?= e($category !== null ? 'دسته‌بندی: ' . $heading : 'وبلاگ') ?></h1>
+        <p class="section-sub"><?= e(fa_num($total)) ?> مقاله منتشرشده</p>
+    </div>
+    <a class="section-link" href="/about">درباره نویسنده</a>
+</div>
 
 <?php if ($category !== null && !empty($category['description'])): ?>
-    <p class="lead"><?= e((string) $category['description']) ?></p>
+    <p class="lead section-lead"><?= e((string) $category['description']) ?></p>
 <?php endif; ?>
 
-<div class="chips">
+<div class="chips" role="navigation" aria-label="فیلتر دسته‌بندی مقالات">
     <a class="chip <?= $category === null ? 'is-active' : '' ?>" href="/blog">همه</a>
-    <?php foreach ($categories as $item): ?>
-        <a class="chip <?= $category !== null && (int) $item['id'] === (int) $category['id'] ? 'is-active' : '' ?>"
-           href="/blog/category/<?= e((string) $item['slug']) ?>">
-            <?= e((string) $item['name']) ?>
-            <span class="muted">(<?= e((string) $item['posts']) ?>)</span>
+    <?php foreach ($categories as $entry): ?>
+        <a class="chip <?= $category !== null && (int) $entry['id'] === (int) $category['id'] ? 'is-active' : '' ?>"
+           href="/blog/category/<?= e((string) $entry['slug']) ?>">
+            <?= e((string) $entry['name']) ?> <small>(<?= e(fa_num((int) $entry['posts'])) ?>)</small>
         </a>
     <?php endforeach; ?>
 </div>
 
 <?php if ($posts === []): ?>
-    <div class="empty-state"><p>هنوز مقاله‌ای در این بخش منتشر نشده است.</p></div>
+    <div class="empty-state">
+        <strong>هنوز مقاله‌ای در این بخش منتشر نشده است</strong>
+        به‌زودی نوشته‌های تازه در همین صفحه قرار می‌گیرند.
+    </div>
 <?php else: ?>
-    <div class="grid">
+    <div class="post-grid">
         <?php foreach ($posts as $post): ?>
             <article class="card">
                 <?php if (!empty($post['cover_image'])): ?>
-                    <a href="/blog/<?= e((string) $post['slug']) ?>">
-                        <img src="<?= e('/' . ltrim((string) $post['cover_image'], '/')) ?>" alt="<?= e((string) $post['title']) ?>" loading="lazy">
+                    <a class="card-media" href="/blog/<?= e((string) $post['slug']) ?>" tabindex="-1" aria-hidden="true">
+                        <img src="<?= e('/' . ltrim((string) $post['cover_image'], '/')) ?>"
+                             alt="<?= e((string) $post['title']) ?>"
+                             width="640" height="360" loading="lazy" decoding="async">
                     </a>
                 <?php endif; ?>
+
                 <div class="card-body">
-                    <h2 class="card-title"><a href="/blog/<?= e((string) $post['slug']) ?>"><?= e((string) $post['title']) ?></a></h2>
+                    <?php if (!empty($post['category'])): ?>
+                        <span class="tag"><?= e((string) $post['category']) ?></span>
+                    <?php endif; ?>
+
+                    <h2><a href="/blog/<?= e((string) $post['slug']) ?>"><?= e((string) $post['title']) ?></a></h2>
                     <p><?= e((string) ($post['excerpt'] ?? '')) ?></p>
+
                     <div class="card-meta">
-                        <?php if (!empty($post['category'])): ?>
-                            <span class="tag"><?= e((string) $post['category']) ?></span>
-                        <?php endif; ?>
                         <span><?= e(site_date((string) ($post['published_at'] ?? ''))) ?></span>
-                        <span><?= e((string) $post['reading_time']) ?> دقیقه مطالعه</span>
+                        <span><?= e(fa_num((int) $post['reading_time'])) ?> دقیقه مطالعه</span>
                     </div>
                 </div>
             </article>
@@ -70,12 +80,12 @@ $heading  = $category !== null ? 'دسته‌بندی: ' . (string) $category['n
     </div>
 
     <?php if ($pages > 1): ?>
-        <nav class="pager" aria-label="صفحه‌بندی">
+        <nav class="pager" aria-label="صفحه‌بندی مقالات">
             <?php for ($index = 1; $index <= $pages; $index++): ?>
                 <?php if ($index === $page): ?>
-                    <span class="is-current"><?= e((string) $index) ?></span>
+                    <span class="is-current" aria-current="page"><?= e(fa_num($index)) ?></span>
                 <?php else: ?>
-                    <a href="<?= e(site_page_url($basePath, $index)) ?>"><?= e((string) $index) ?></a>
+                    <a href="<?= e(site_page_url($basePath, $index)) ?>"><?= e(fa_num($index)) ?></a>
                 <?php endif; ?>
             <?php endfor; ?>
         </nav>

@@ -2,6 +2,7 @@
 declare(strict_types=1);
 
 use App\Core\Database;
+use App\Core\Jalali;
 use App\Core\Markdown;
 use App\Core\Seo;
 use App\Core\Settings;
@@ -187,15 +188,98 @@ function site_page_url(string $path, int $page): string
     return $page > 1 ? $path . '?page=' . $page : $path;
 }
 
-function site_date(?string $value): string
+/**
+ * Persian digits for every number rendered on the public site.
+ */
+function fa_num(string|int|float $value): string
 {
-    if ($value === null || $value === '') {
-        return '';
+    return str_replace(
+        ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9'],
+        ['۰', '۱', '۲', '۳', '۴', '۵', '۶', '۷', '۸', '۹'],
+        (string) $value
+    );
+}
+
+/**
+ * Jalali date for public display (Persian digits, Persian month names).
+ */
+function site_date(?string $value, string $pattern = 'j F Y'): string
+{
+    $formatted = Jalali::format($value, $pattern);
+
+    return $formatted === '' ? '' : fa_num($formatted);
+}
+
+function site_year(): string
+{
+    return fa_num(Jalali::year());
+}
+
+/**
+ * Portfolio item count per category (for the home page shortcuts).
+ *
+ * @return array<string, int>
+ */
+function site_category_counts(): array
+{
+    $counts = array_fill_keys(array_keys(SITE_PORTFOLIO_CATEGORIES), 0);
+
+    foreach (Database::connection()->query('SELECT category, COUNT(*) AS total FROM portfolio_items GROUP BY category') as $row) {
+        $key = (string) $row['category'];
+
+        if (array_key_exists($key, $counts)) {
+            $counts[$key] = (int) $row['total'];
+        }
     }
 
-    $timestamp = strtotime($value);
+    return $counts;
+}
 
-    return $timestamp === false ? '' : date('Y/m/d', $timestamp);
+/**
+ * @return list<array<string, mixed>>
+ */
+function site_related_portfolio(int $excludeId, string $category, int $limit = 3): array
+{
+    $statement = Database::connection()->prepare(
+        'SELECT id, title, slug, category, summary, cover_image, status
+           FROM portfolio_items
+          WHERE id <> :id AND category = :category
+          ORDER BY sort_order, id DESC
+          LIMIT ' . max(1, $limit)
+    );
+    $statement->execute(['id' => $excludeId, 'category' => $category]);
+
+    return $statement->fetchAll();
+}
+
+/**
+ * @return list<array<string, mixed>>
+ */
+function site_related_posts(int $excludeId, ?int $categoryId, int $limit = 3): array
+{
+    $sql    = "SELECT id, title, slug, excerpt, cover_image, reading_time, published_at
+                 FROM posts
+                WHERE status = 'published' AND id <> :id";
+    $params = ['id' => $excludeId];
+
+    if ($categoryId !== null && $categoryId > 0) {
+        $sql .= ' AND category_id = :category';
+        $params['category'] = $categoryId;
+    }
+
+    $sql .= ' ORDER BY published_at DESC, id DESC LIMIT ' . max(1, $limit);
+
+    $statement = Database::connection()->prepare($sql);
+    $statement->execute($params);
+
+    return $statement->fetchAll();
+}
+
+function site_resume_url(): ?string
+{
+    $path = Settings::get('resume.pdf_path');
+
+    return $path === '' ? null : Url::media($path);
 }
 
 // ---------------------------------------------------------------------------
@@ -224,9 +308,10 @@ function site_home(): void
     render_site('home', $seo, [
         'profile'   => Settings::all(),
         'skills'    => site_skills_grouped(),
-        'featured'  => site_featured_portfolio(6),
+        'featured'  => site_featured_portfolio(3),
+        'counts'    => site_category_counts(),
         'posts'     => site_latest_posts(5),
-        'resumeUrl' => ($resume = Settings::get('resume.pdf_path')) !== '' ? Url::media($resume) : null,
+        'resumeUrl' => site_resume_url(),
     ]);
 }
 
@@ -253,7 +338,7 @@ function site_about(): void
         'profile'   => Settings::all(),
         'skills'    => site_skills_grouped(),
         'socials'   => Settings::socialLinks(),
-        'resumeUrl' => ($resume = Settings::get('resume.pdf_path')) !== '' ? Url::media($resume) : null,
+        'resumeUrl' => site_resume_url(),
     ]);
 }
 
@@ -387,6 +472,7 @@ function site_portfolio_show(array $params): void
         'links'         => $links,
         'categoryLabel' => $categoryLabel,
         'contentHtml'   => Markdown::toHtml((string) $item['description']),
+        'related'       => site_related_portfolio((int) $item['id'], (string) $item['category']),
     ]);
 }
 
@@ -536,6 +622,7 @@ function site_blog_show(array $params): void
         'post'        => $post,
         'tags'        => $tags,
         'contentHtml' => Markdown::toHtml((string) $post['content']),
+        'related'     => site_related_posts((int) $post['id'], isset($post['category_id']) ? (int) $post['category_id'] : null),
     ]);
 }
 
