@@ -305,25 +305,42 @@ $startAttemptId = (int) $pdo->query('SELECT COALESCE(MAX(id), 0) FROM login_atte
 
 $settingsBackup = [];
 
-foreach (['profile.full_name', 'profile.job_title', 'seo.default_title', 'site.active_theme', 'social.telegram', 'social.extra'] as $key) {
-    $statement = $pdo->prepare('SELECT setting_value FROM site_settings WHERE setting_key = :key');
-    $statement->execute(['key' => $key]);
-    $settingsBackup[$key] = $statement->fetchColumn();
+// Snapshot the whole settings table: the settings form writes many keys
+// (bio, email, location, social links…) and every one of them must be restored.
+foreach ($pdo->query('SELECT setting_key, setting_value, setting_group FROM site_settings') as $row) {
+    $settingsBackup[(string) $row['setting_key']] = [
+        'value' => (string) ($row['setting_value'] ?? ''),
+        'group' => (string) $row['setting_group'],
+    ];
 }
 
-$restoreSetting = static function (string $key, mixed $value) use ($pdo): void {
-    if ($value === false) {
-        $delete = $pdo->prepare('DELETE FROM site_settings WHERE setting_key = :key');
-        $delete->execute(['key' => $key]);
+$restoreSettings = static function () use ($pdo, $settingsBackup): void {
+    $pdo->beginTransaction();
 
-        return;
+    try {
+        foreach ($settingsBackup as $key => $row) {
+            $upsert = $pdo->prepare(
+                'INSERT INTO site_settings (setting_key, setting_value, setting_group)
+                 VALUES (:key, :value, :group)
+                 ON DUPLICATE KEY UPDATE setting_value = VALUES(setting_value), setting_group = VALUES(setting_group)'
+            );
+            $upsert->execute(['key' => $key, 'value' => $row['value'], 'group' => $row['group']]);
+        }
+
+        // Remove keys the suite may have introduced.
+        $keys = array_keys($settingsBackup);
+
+        if ($keys !== []) {
+            $placeholders = implode(',', array_fill(0, count($keys), '?'));
+            $pdo->prepare('DELETE FROM site_settings WHERE setting_key NOT IN (' . $placeholders . ')')
+                ->execute($keys);
+        }
+
+        $pdo->commit();
+    } catch (Throwable $exception) {
+        $pdo->rollBack();
+        throw $exception;
     }
-
-    $upsert = $pdo->prepare(
-        'INSERT INTO site_settings (setting_key, setting_value, setting_group) VALUES (:key, :value, \'general\')
-         ON DUPLICATE KEY UPDATE setting_value = VALUES(setting_value)'
-    );
-    $upsert->execute(['key' => $key, 'value' => (string) $value]);
 };
 
 try {
@@ -899,9 +916,7 @@ try {
         $pdo->exec($sql);
     }
 
-    foreach ($settingsBackup as $key => $value) {
-        $restoreSetting($key, $value);
-    }
+    $restoreSettings();
 
     echo '  INFO  test data and test files cleaned up', PHP_EOL;
 }

@@ -59,6 +59,26 @@ if (!function_exists('env')) {
     }
 }
 
+if (!function_exists('base_url')) {
+    /**
+     * Absolute URL for a site path, built from APP_URL.
+     */
+    function base_url(string $path = '/'): string
+    {
+        return App\Core\Url::to($path);
+    }
+}
+
+if (!function_exists('canonical_url')) {
+    /**
+     * Clean canonical URL (no query string, no duplicate/trailing slashes).
+     */
+    function canonical_url(string $path = '/'): string
+    {
+        return App\Core\Url::canonical($path);
+    }
+}
+
 if (!function_exists('view')) {
     /**
      * Render a plain-PHP view from src/views.
