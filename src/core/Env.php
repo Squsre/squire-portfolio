@@ -34,7 +34,7 @@ final class Env
         self::$loaded = true;
 
         foreach ($paths as $path) {
-            if (!is_readable($path)) {
+            if (!@is_file($path) || !@is_readable($path)) {
                 continue;
             }
 

@@ -26,8 +26,8 @@ $db = [
 
 $host   = env('DB_HOST', 'db');
 $port   = (int) env('DB_PORT', '3306');
-$dbName = env('DB_NAME', 'weblog');
-$dbUser = env('DB_USER', 'weblog_user');
+$dbName = env('DB_NAME') ?: env('DB_DATABASE', 'weblog');
+$dbUser = env('DB_USER') ?: env('DB_USERNAME', 'weblog_user');
 
 try {
     $startedAt = microtime(true);

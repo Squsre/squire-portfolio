@@ -1,0 +1,7 @@
+---
+deployment:
+  tasks:
+    - export DEPLOYPATH=/home/squireir/public_html/
+    - mkdir -p "$DEPLOYPATH"
+    - rsync -av --delete --exclude='.env' --exclude='.env.*' --exclude='uploads/' --exclude='public/uploads/' --exclude='.well-known/' --exclude='cgi-bin/' --exclude='error_log' --exclude='logs/*.log' --exclude='cache/*' src/ "$DEPLOYPATH"
+    - mkdir -p "${DEPLOYPATH}uploads/resume" "${DEPLOYPATH}uploads/tmp" "${DEPLOYPATH}logs" "${DEPLOYPATH}cache"

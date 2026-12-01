@@ -15,30 +15,36 @@ DirectoryIndex index.php
     Header always unset X-Powered-By
 </IfModule>
 
-# Deny every dot-file (.env, .git, .htpasswd, editor backups…).
+# Deny every dot-file (.env, .git, .htpasswd, editor backups…) except .well-known.
 <FilesMatch "^\.(?!well-known$)">
     Require all denied
 </FilesMatch>
 
-# Deny common sensitive artifacts if they ever land in the webroot.
-<FilesMatch "(?i)(^\.env|\.env\.|^\.git|composer\.(json|lock)$|\.(ini|log|sql|bak|old|sh|yml|yaml)$|~$)">
+# Deny common sensitive artifacts if they ever land in the webroot (403).
+<FilesMatch "(?i)(^\.env|\.env\.|^\.git|composer\.(json|lock)$|\.(ini|log|sql|bak|old|sh|yml|yaml|md|markdown|zip|tar|gz|swp)$|~$)">
     Require all denied
 </FilesMatch>
 
 <IfModule mod_rewrite.c>
     RewriteEngine On
 
-    # Reject hidden paths at the rewrite level as a second line of defence.
-    RewriteRule "^\." - [F]
+    # Reject hidden paths (except .well-known for cPanel AutoSSL) with 403 Forbidden.
+    RewriteRule "^\.(?!well-known(/|$))" - [F,L]
+
+    # Explicitly reject sensitive file types with 403 Forbidden.
+    RewriteRule "\.(env|git|sql|log|md|markdown|yml|yaml|ini|bak|old|sh|zip|tar|gz|swp)$" - [F,NC,L]
 
     # Uploaded files must never be executed.
-    RewriteRule ^uploads/.*\.(php[0-9]?|phtml|phar)$ - [F,NC]
+    RewriteRule ^uploads/.*\.(php[0-9]?|phtml|phar)$ - [F,NC,L]
 
-    # Internal code (admin controllers, core classes, views) is only ever
+    # Protect internal logs/cache directories directly with 403.
+    RewriteRule ^(logs|cache)(/|$) - [F,L]
+
+    # Internal code (admin, core, site, views, bootstrap) is only ever
     # included by the front controller. Hitting these paths directly returns
-    # 404 so the /admin directory cannot advertise itself (mod_dir would
-    # otherwise answer with a 301) and the real panel stays behind ADMIN_PATH.
-    RewriteRule ^(admin|core|views)(/|$) - [R=404,L]
+    # 404 so /admin cannot advertise itself and internal PHP files stay hidden.
+    RewriteRule ^(admin|core|site|views)(/|$) - [R=404,L]
+    RewriteRule ^bootstrap\.php$ - [R=404,L]
 
     # Front controller: everything that is not a real file/directory is routed
     # to index.php so SEO URLs and the hidden admin path work.

@@ -29,8 +29,14 @@ final class Database
 
         $host   = Env::get('DB_HOST', 'db');
         $port   = Env::int('DB_PORT', 3306);
-        $name   = Env::get('DB_NAME', 'weblog');
-        $user   = Env::get('DB_USER', 'weblog_user');
+        $name   = Env::get('DB_NAME');
+        if ($name === null || $name === '') {
+            $name = Env::get('DB_DATABASE', 'weblog');
+        }
+        $user   = Env::get('DB_USER');
+        if ($user === null || $user === '') {
+            $user = Env::get('DB_USERNAME', 'weblog_user');
+        }
         $secret = Env::get('DB_PASSWORD', '');
 
         if ($secret === null || $secret === '') {

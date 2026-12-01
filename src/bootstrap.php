@@ -38,9 +38,14 @@ spl_autoload_register(static function (string $class): void {
 });
 
 App\Core\Env::load([
-    APP_ROOT . '/.env',
-    SRC_PATH . '/.env',
+    dirname(__DIR__) . '/.env',
+    __DIR__ . '/.env',
 ]);
+
+$appTimezone = App\Core\Env::get('APP_TIMEZONE');
+if (is_string($appTimezone) && $appTimezone !== '' && in_array($appTimezone, timezone_identifiers_list(), true)) {
+    date_default_timezone_set($appTimezone);
+}
 
 if (!function_exists('e')) {
     /**
