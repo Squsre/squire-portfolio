@@ -750,7 +750,7 @@ try {
         'long_bio'        => 'بیوی کامل تستی',
         'seo_title'       => 'Phase3 SEO Title',
         'seo_description' => 'Phase3 SEO Description',
-        'theme'           => 'midnight-blue',
+        'theme'           => 'emerald-white',
     ]);
     $t->equals('save profile -> 302', 302, $profileSave['status']);
 
@@ -763,7 +763,7 @@ try {
 
     $t->equals('profile name persisted in MySQL', 'Phase3 Test Name', $readSetting('profile.full_name'));
     $t->equals('SEO title persisted', 'Phase3 SEO Title', $readSetting('seo.default_title'));
-    $t->equals('theme persisted', 'midnight-blue', $readSetting('site.active_theme'));
+    $t->equals('theme persisted', 'emerald-white', $readSetting('site.active_theme'));
 
     $socialSave = $api->post($base . '/settings/social', [
         '_token'       => $token,
@@ -897,6 +897,46 @@ try {
     $publicHome = $api->get('/');
     $t->ok('public home still 200', $publicHome['status'] === 200);
     $t->ok('CSP header present on admin pages', isset($api->lastHeaders['content-security-policy']));
+
+    // -----------------------------------------------------------------------
+    $t->section('Admin panel encoding (UTF-8, no mojibake)');
+
+    foreach ($pages as $page) {
+        $response = $api->get($base . $page);
+        $body     = $response['body'];
+
+        $t->ok('valid UTF-8 on ' . $page, mb_check_encoding($body, 'UTF-8'));
+        $t->ok(
+            'no double-encoded Persian on ' . $page,
+            !str_contains($body, "\xC3\x98") && !str_contains($body, "\xC3\x99") && !str_contains($body, "\xC3\x83"),
+            'found mojibake bytes'
+        );
+        $t->ok(
+            'charset=UTF-8 declared on ' . $page,
+            str_contains(strtolower((string) ($api->lastHeaders['content-type'] ?? '')), 'charset=utf-8'),
+            (string) ($api->lastHeaders['content-type'] ?? '')
+        );
+    }
+
+    // A fresh client (no session) so /login really renders instead of redirecting.
+    $guest     = new HttpClient();
+    $loginHtml = $guest->get($base . '/login')['body'];
+    $t->ok('login page declares charset meta', str_contains($loginHtml, 'charset="utf-8"') || str_contains($loginHtml, 'charset=utf-8'));
+    $t->ok('login page has no mojibake', !str_contains($loginHtml, "\xC3\x98"));
+    $t->ok('login page is valid UTF-8', mb_check_encoding($loginHtml, 'UTF-8'));
+
+    $dbStrings = $pdo->query('SELECT setting_value FROM site_settings WHERE setting_value <> \'\'')->fetchAll(PDO::FETCH_COLUMN);
+    $allValid  = true;
+
+    foreach ($dbStrings as $value) {
+        $allValid = $allValid && mb_check_encoding((string) $value, 'UTF-8');
+    }
+
+    $t->ok('all settings values are valid UTF-8', $allValid);
+    $t->ok(
+        'admin name is intact',
+        mb_strlen((string) $pdo->query('SELECT name FROM admins LIMIT 1')->fetchColumn()) > 2
+    );
 } finally {
     foreach (array_filter(array_unique($createdFiles)) as $file) {
         if (is_string($file) && $file !== '') {

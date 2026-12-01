@@ -36,7 +36,7 @@ return [
 
             // --- Site / theme ----------------------------------------------
             ['site.title',           'وب‌سایت شخصی',                   'site'],
-            ['site.active_theme',    'emerald-white',                  'site'],
+            ['site.active_theme',    'emerald-dark',                   'site'],
             ['site.posts_per_page',  '9',                              'site'],
         ];
 

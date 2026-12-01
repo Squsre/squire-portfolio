@@ -161,21 +161,24 @@ try {
     // -----------------------------------------------------------------------
     $t->section('Theme system');
 
-    $t->equals('default theme is emerald-white', 'emerald-white', Theme::DEFAULT);
-    $t->equals('configured theme is emerald-white', 'emerald-white', Theme::configured());
+    $t->equals('default theme is emerald-dark', 'emerald-dark', Theme::DEFAULT);
+    $t->equals('configured theme is emerald-dark', 'emerald-dark', Theme::configured());
 
     $registered = array_keys(Theme::all());
-    foreach (['emerald-white', 'emerald-dark', 'royal-ivory', 'monochrome-classic'] as $theme) {
+    $t->equals('exactly two themes are registered', 2, count($registered));
+    foreach (['emerald-dark', 'emerald-white'] as $theme) {
         $t->ok('theme registered: ' . $theme, in_array($theme, $registered, true));
     }
+    $t->ok('legacy themes removed', !in_array('royal-ivory', $registered, true) && !in_array('monochrome-classic', $registered, true));
 
     $css = ui_http_get('/assets/site.css');
     $t->equals('site.css served', 200, $css['status']);
-    $t->ok('css has four [data-theme] blocks', substr_count($css['body'], '[data-theme="') >= 4);
+    $themeBlocks = preg_match_all('/\[data-theme="[a-z-]+"\]\s*\{/', $css['body']);
+    $t->equals('css defines exactly two theme blocks', 2, $themeBlocks);
     $t->ok('css defines emerald palette tokens', str_contains($css['body'], '#043927') && str_contains($css['body'], '#b69148'));
     $t->ok('css defines dark theme tokens', str_contains($css['body'], '[data-theme="emerald-dark"]'));
-    $t->ok('css defines royal theme tokens', str_contains($css['body'], '[data-theme="royal-ivory"]'));
-    $t->ok('css defines monochrome theme tokens', str_contains($css['body'], '[data-theme="monochrome-classic"]'));
+    $t->ok('css has no royal-ivory block', !str_contains($css['body'], 'royal-ivory'));
+    $t->ok('css has no monochrome block', !str_contains($css['body'], 'monochrome-classic'));
     $t->ok('css uses the local Vazirmatn font', str_contains($css['body'], 'Vazirmatn-Regular.woff2'));
     $t->ok('css has classic serif-free hierarchy (h1/h2 rules)', str_contains($css['body'], '.hero h1') || str_contains($css['body'], 'h1 {'));
 
@@ -187,22 +190,25 @@ try {
 
     $home = ui_http_get('/');
     $t->equals('GET / -> 200', 200, $home['status']);
-    $t->equals('html carries the active theme', 'emerald-white', ui_attr($home['body'], '#data-theme="([a-z-]+)"#'));
-    $t->equals('theme switcher offers 4 options', 4, substr_count($home['body'], 'data-theme-option="'));
+    $t->equals('html carries the default dark theme', 'emerald-dark', ui_attr($home['body'], '#data-theme="([a-z-]+)"#'));
+    $t->equals('theme switcher offers exactly 2 options', 2, substr_count($home['body'], 'data-theme-option="'));
     $t->ok('CSS is linked locally', str_contains($home['body'], '/assets/site.css'));
     $t->ok('font is preloaded locally', str_contains($home['body'], '/assets/fonts/Vazirmatn-Regular.woff2'));
 
     // Cookie drives the server-rendered theme (no flash, no JS needed).
-    $royal = ui_http_get('/', ['Cookie: theme=royal-ivory']);
-    $t->equals('cookie switches the rendered theme', 'royal-ivory', ui_attr($royal['body'], '#data-theme="([a-z-]+)"#'));
+    $light = ui_http_get('/', ['Cookie: theme=emerald-white']);
+    $t->equals('cookie switches the rendered theme', 'emerald-white', ui_attr($light['body'], '#data-theme="([a-z-]+)"#'));
 
     $bogus = ui_http_get('/', ['Cookie: theme=not-a-theme']);
-    $t->equals('unknown cookie falls back to the configured theme', 'emerald-white', ui_attr($bogus['body'], '#data-theme="([a-z-]+)"#'));
+    $t->equals('unknown cookie falls back to the dark default', 'emerald-dark', ui_attr($bogus['body'], '#data-theme="([a-z-]+)"#'));
+
+    $legacy = ui_http_get('/', ['Cookie: theme=royal-ivory']);
+    $t->equals('removed theme cookie is ignored', 'emerald-dark', ui_attr($legacy['body'], '#data-theme="([a-z-]+)"#'));
 
     // Configured theme (admin setting) is used when no cookie exists.
-    $pdo->prepare("UPDATE site_settings SET setting_value = 'emerald-dark' WHERE setting_key = 'site.active_theme'")->execute();
-    $dark = ui_http_get('/');
-    $t->equals('configured theme is applied', 'emerald-dark', ui_attr($dark['body'], '#data-theme="([a-z-]+)"#'));
+    $pdo->prepare("UPDATE site_settings SET setting_value = 'emerald-white' WHERE setting_key = 'site.active_theme'")->execute();
+    $lightConfigured = ui_http_get('/');
+    $t->equals('configured theme overrides the default', 'emerald-white', ui_attr($lightConfigured['body'], '#data-theme="([a-z-]+)"#'));
     $pdo->prepare('UPDATE site_settings SET setting_value = :theme WHERE setting_key = :key')
         ->execute(['theme' => $originalTheme, 'key' => 'site.active_theme']);
 
@@ -322,12 +328,30 @@ try {
 
     foreach ($pages as $path => $html) {
         $t->ok('no inline style attribute on ' . $path, substr_count($html, 'style="') === 0, (string) substr_count($html, 'style="'));
-        $t->ok('no unsafe-inline in CSP header on ' . $path, true);
     }
 
     $postHtml = $pages['/blog/ui-test-post'];
     $t->ok('markdown content escapes raw <script>', !str_contains($postHtml, "<script>alert('xss')</script>"));
     $t->ok('escaped script text is visible', str_contains($postHtml, '&lt;script&gt;'));
+
+    // -----------------------------------------------------------------------
+    $t->section('Persian encoding (UTF-8, no mojibake)');
+
+    foreach ($pages as $path => $html) {
+        $t->ok('valid UTF-8 on ' . $path, mb_check_encoding($html, 'UTF-8'));
+        $t->ok(
+            'no double-encoded text on ' . $path,
+            !str_contains($html, "\xC3\x98") && !str_contains($html, "\xC3\x99") && !str_contains($html, "\xC3\x83"),
+            'mojibake bytes found'
+        );
+        $t->ok('html declares charset=utf-8 on ' . $path, stripos($html, 'charset="utf-8"') !== false || stripos($html, 'charset=utf-8') !== false);
+    }
+
+    $t->ok('css file is valid UTF-8', mb_check_encoding($css['body'], 'UTF-8'));
+    $t->ok('theme.js is valid UTF-8', mb_check_encoding($js['body'], 'UTF-8'));
+
+    $contentType = strtolower((string) ($home['headers']['content-type'] ?? ''));
+    $t->ok('response header declares UTF-8', str_contains($contentType, 'charset=utf-8'), $contentType);
 
     $csp = (string) ($home['headers']['content-security-policy'] ?? '');
     $t->ok('CSP header present', $csp !== '');

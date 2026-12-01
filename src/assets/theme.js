@@ -4,6 +4,8 @@
 
     var STORAGE_KEY = 'weblog-theme';
     var COOKIE_NAME = 'theme';
+    var DEFAULT_THEME = 'emerald-dark';
+    var KNOWN_THEMES = ['emerald-dark', 'emerald-white'];
     var root = document.documentElement;
 
     function setCookie(name, value) {
@@ -35,15 +37,18 @@
             stored = null;
         }
 
-        if (stored && stored !== root.getAttribute('data-theme')) {
-            var known = Array.prototype.some.call(buttons, function (button) {
-                return button.getAttribute('data-theme-option') === stored;
-            });
+        var current = root.getAttribute('data-theme');
 
-            if (known) {
-                applyTheme(stored);
-                setCookie(COOKIE_NAME, stored);
-            }
+        // Never leave the page without a known theme: fall back to the server
+        // default (emerald-dark) if the stored/cookie value is unknown.
+        if (!current || KNOWN_THEMES.indexOf(current) === -1) {
+            applyTheme(root.getAttribute('data-theme-default') || DEFAULT_THEME);
+            current = root.getAttribute('data-theme');
+        }
+
+        if (stored && stored !== current && KNOWN_THEMES.indexOf(stored) !== -1) {
+            applyTheme(stored);
+            setCookie(COOKIE_NAME, stored);
         }
 
         buttons.forEach(function (button) {

@@ -8,14 +8,17 @@ namespace App\Core;
  *
  *   1. the visitor's cookie (set by the switcher),
  *   2. `site.active_theme` from the admin panel,
- *   3. the built-in default.
+ *   3. the built-in default (emerald-dark).
  *
  * Styles are plain CSS custom properties keyed by [data-theme="…"], so switching
  * never needs an inline style or an unsafe CSP rule.
+ *
+ * Only two themes are supported on purpose: the dark emerald default and one
+ * light counterpart.
  */
 final class Theme
 {
-    public const DEFAULT = 'emerald-white';
+    public const DEFAULT = 'emerald-dark';
 
     public const COOKIE = 'theme';
 
@@ -23,21 +26,13 @@ final class Theme
     public const COOKIE_TTL = 31536000;
 
     public const THEMES = [
-        'emerald-white' => [
-            'label' => 'سفید و سبز زمردی',
-            'hint'  => 'تم اصلی',
-        ],
         'emerald-dark' => [
             'label' => 'زمردی شب',
-            'hint'  => 'حالت تیره',
+            'hint'  => 'تم اصلی',
         ],
-        'royal-ivory' => [
-            'label' => 'سفید و سرمه‌ای رویال',
-            'hint'  => 'کلاسیک سرد',
-        ],
-        'monochrome-classic' => [
-            'label' => 'سفید و ذغالی',
-            'hint'  => 'ادیتوریال',
+        'emerald-white' => [
+            'label' => 'سفید و سبز زمردی',
+            'hint'  => 'حالت روشن',
         ],
     ];
 

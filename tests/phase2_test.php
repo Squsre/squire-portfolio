@@ -220,7 +220,7 @@ $settingCount = (int) $pdo->query('SELECT COUNT(*) FROM site_settings')->fetchCo
 $t->ok('site settings seeded', $settingCount >= 15, $settingCount . ' keys');
 
 $theme = $pdo->query("SELECT setting_value FROM site_settings WHERE setting_key = 'site.active_theme'")->fetchColumn();
-$t->equals('default theme is emerald-white', 'emerald-white', (string) $theme);
+$t->equals('default theme is emerald-dark', 'emerald-dark', (string) $theme);
 
 $socialKeys = $pdo->query(
     "SELECT setting_key FROM site_settings WHERE setting_group = 'social'"

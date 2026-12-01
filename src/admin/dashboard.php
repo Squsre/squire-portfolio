@@ -68,7 +68,7 @@ function admin_dashboard(): void
         'latestPosts'     => $latestPosts,
         'latestPortfolio' => $latestPortfolio,
         'resume'          => $resume,
-        'theme'           => setting('site.active_theme', 'emerald-white'),
+        'theme'           => setting('site.active_theme', 'emerald-dark'),
         'admin'           => require_admin(),
     ]);
 }

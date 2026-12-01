@@ -8,9 +8,8 @@ use App\Core\Security;
 use App\Core\Storage;
 
 const SITE_THEMES = [
-    'emerald-white' => 'زمردی روشن (پیش‌فرض)',
-    'midnight-blue' => 'آبی نیمه‌شب',
-    'sand-warm'     => 'شنی گرم',
+    'emerald-dark'  => 'زمردی شب (پیش‌فرض)',
+    'emerald-white' => 'سفید و سبز زمردی',
 ];
 
 const SOCIAL_FIELDS = [
@@ -50,10 +49,10 @@ function admin_settings_profile(): void
     require_admin();
     verify_csrf_or_abort();
 
-    $theme = post_string('theme', 'emerald-white');
+    $theme = post_string('theme', 'emerald-dark');
 
     if (!array_key_exists($theme, SITE_THEMES)) {
-        $theme = 'emerald-white';
+        $theme = 'emerald-dark';
     }
 
     $email = post_string('contact_email');

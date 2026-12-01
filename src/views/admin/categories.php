@@ -14,58 +14,58 @@ $action    = $isEditing ? admin_url('categories/' . (int) $editing['id']) : admi
         <?= Security::csrfField() ?>
 
         <div class="card-head">
-            <h2><?= $isEditing ? 'ÙˆÛŒØ±Ø§ÛŒØ´ Ø¯Ø³ØªÙ‡â€ŒØ¨Ù†Ø¯ÛŒ' : 'Ø¯Ø³ØªÙ‡â€ŒØ¨Ù†Ø¯ÛŒ Ø¬Ø¯ÛŒØ¯' ?></h2>
+            <h2><?= $isEditing ? 'ویرایش دسته‌بندی' : 'دسته‌بندی جدید' ?></h2>
             <?php if ($isEditing): ?>
-                <a class="btn btn-ghost btn-sm" href="<?= e(admin_url('categories')) ?>">Ø§Ù†ØµØ±Ø§Ù</a>
+                <a class="btn btn-ghost btn-sm" href="<?= e(admin_url('categories')) ?>">انصراف</a>
             <?php endif; ?>
         </div>
 
         <div class="card-body">
             <label class="field mb-16">
-                <span class="field-label">Ù†Ø§Ù… Ø¯Ø³ØªÙ‡ *</span>
+                <span class="field-label">نام دسته *</span>
                 <input type="text" name="name" required maxlength="100"
                        value="<?= e((string) ($editing['name'] ?? '')) ?>"
                        data-slug-source data-slug-target="#category-slug"
-                       placeholder="Ù…Ø«Ù„Ø§Ù‹: Ø§Ù…Ù†ÛŒØª ÙˆØ¨">
+                       placeholder="مثلاً: امنیت وب">
             </label>
 
             <label class="field mb-16">
-                <span class="field-label">Ø§Ø³Ù„Ø§Ú¯</span>
+                <span class="field-label">اسلاگ</span>
                 <input type="text" id="category-slug" name="slug" dir="ltr" maxlength="190"
                        value="<?= e((string) ($editing['slug'] ?? '')) ?>" placeholder="web-security">
             </label>
 
             <label class="field mb-16">
-                <span class="field-label">ØªÙˆØ¶ÛŒØ­Ø§Øª Ø³Ø¦Ùˆ</span>
+                <span class="field-label">توضیحات سئو</span>
                 <textarea name="description" rows="4" maxlength="320"
-                          placeholder="ØªÙˆØ¶ÛŒØ­ Ú©ÙˆØªØ§Ù‡ Ø¨Ø±Ø§ÛŒ Ù…ØªØ§ÛŒ Ø¯Ø³ØªÙ‡â€ŒØ¨Ù†Ø¯ÛŒ"><?= e((string) ($editing['description'] ?? '')) ?></textarea>
+                          placeholder="توضیح کوتاه برای متای دسته‌بندی"><?= e((string) ($editing['description'] ?? '')) ?></textarea>
             </label>
 
             <div class="form-actions">
-                <button type="submit" class="btn btn-primary"><?= $isEditing ? 'Ø°Ø®ÛŒØ±Ù‡ ØªØºÛŒÛŒØ±Ø§Øª' : 'Ø§ÛŒØ¬Ø§Ø¯ Ø¯Ø³ØªÙ‡â€ŒØ¨Ù†Ø¯ÛŒ' ?></button>
+                <button type="submit" class="btn btn-primary"><?= $isEditing ? 'ذخیره تغییرات' : 'ایجاد دسته‌بندی' ?></button>
             </div>
         </div>
     </form>
 
     <section class="card">
         <div class="card-head">
-            <h2>Ø¯Ø³ØªÙ‡â€ŒØ¨Ù†Ø¯ÛŒâ€ŒÙ‡Ø§ÛŒ Ù…ÙˆØ¬ÙˆØ¯ <span class="muted small">(<?= e((string) count($categories)) ?>)</span></h2>
+            <h2>دسته‌بندی‌های موجود <span class="muted small">(<?= e((string) count($categories)) ?>)</span></h2>
         </div>
 
         <?php if ($categories === []): ?>
             <div class="empty">
-                <strong>Ø¯Ø³ØªÙ‡â€ŒØ¨Ù†Ø¯ÛŒâ€ŒØ§ÛŒ ÙˆØ¬ÙˆØ¯ Ù†Ø¯Ø§Ø±Ø¯</strong>
-                Ø§ÙˆÙ„ÛŒÙ† Ø¯Ø³ØªÙ‡ Ø±Ø§ Ø§Ø² ÙØ±Ù… Ú©Ù†Ø§Ø±ÛŒ Ø¨Ø³Ø§Ø²ÛŒØ¯.
+                <strong>دسته‌بندی‌ای وجود ندارد</strong>
+                اولین دسته را از فرم کناری بسازید.
             </div>
         <?php else: ?>
             <div class="table-wrap">
                 <table class="data">
                     <thead>
                     <tr>
-                        <th>Ù†Ø§Ù…</th>
-                        <th>Ø§Ø³Ù„Ø§Ú¯</th>
-                        <th>Ù…Ù‚Ø§Ù„Ø§Øª</th>
-                        <th>Ø¹Ù…Ù„ÛŒØ§Øª</th>
+                        <th>نام</th>
+                        <th>اسلاگ</th>
+                        <th>مقالات</th>
+                        <th>عملیات</th>
                     </tr>
                     </thead>
                     <tbody>
@@ -81,12 +81,12 @@ $action    = $isEditing ? admin_url('categories/' . (int) $editing['id']) : admi
                             <td class="mono"><?= e((string) $category['posts']) ?></td>
                             <td class="nowrap">
                                 <div class="actions">
-                                    <a class="btn btn-ghost btn-sm" href="<?= e(admin_url('categories?edit=' . (int) $category['id'])) ?>">ÙˆÛŒØ±Ø§ÛŒØ´</a>
+                                    <a class="btn btn-ghost btn-sm" href="<?= e(admin_url('categories?edit=' . (int) $category['id'])) ?>">ویرایش</a>
                                     <form method="post"
                                           action="<?= e(admin_url('categories/' . (int) $category['id'] . '/delete')) ?>"
-                                          data-confirm="Ø¯Ø³ØªÙ‡ Â«<?= e((string) $category['name']) ?>Â» Ø­Ø°Ù Ø´ÙˆØ¯ØŸ Ù…Ù‚Ø§Ù„Ø§Øª Ø¢Ù† Ø¨Ø¯ÙˆÙ† Ø¯Ø³ØªÙ‡â€ŒØ¨Ù†Ø¯ÛŒ Ø®ÙˆØ§Ù‡Ù†Ø¯ Ø´Ø¯.">
+                                          data-confirm="دسته «<?= e((string) $category['name']) ?>» حذف شود؟ مقالات آن بدون دسته‌بندی خواهند شد.">
                                         <?= Security::csrfField() ?>
-                                        <button type="submit" class="btn btn-danger btn-sm">Ø­Ø°Ù</button>
+                                        <button type="submit" class="btn btn-danger btn-sm">حذف</button>
                                     </form>
                                 </div>
                             </td>
