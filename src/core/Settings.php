@@ -47,12 +47,24 @@ final class Settings
 
     public static function siteName(): string
     {
-        return self::get('site.title', 'وب‌سایت شخصی');
+        $title = self::get('site.title');
+
+        if ($title === '' || $title === 'وب‌سایت شخصی') {
+            return 'امیرحسین رحمتی';
+        }
+
+        return $title;
     }
 
     public static function personName(): string
     {
-        return self::get('profile.full_name', self::get('site.title', 'وب‌سایت شخصی'));
+        $name = self::get('profile.full_name');
+
+        if ($name === '' || $name === 'نام و نام خانوادگی') {
+            return 'امیرحسین رحمتی';
+        }
+
+        return $name;
     }
 
     /**

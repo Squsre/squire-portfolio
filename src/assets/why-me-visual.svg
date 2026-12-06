@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 380" fill="none" role="img" aria-label="معماری سیستم و توسعه محصولات دیجیتال">
+  <!-- Organic orange backdrop blob -->
+  <path d="M88 188C68 118 122 52 204 48C288 44 374 96 382 184C390 268 320 338 228 334C138 330 108 258 88 188Z" fill="#f97316"/>
+  <circle cx="378" cy="86" r="22" fill="#fed7aa" opacity="0.8"/>
+  <circle cx="72" cy="284" r="14" fill="#fb923c" opacity="0.7"/>
+
+  <!-- Floating architecture window -->
+  <rect x="108" y="76" width="248" height="176" rx="22" fill="#171717" stroke="#27272a" stroke-width="2"/>
+  <circle cx="132" cy="100" r="5" fill="#f97316"/>
+  <circle cx="148" cy="100" r="5" fill="#52525b"/>
+  <circle cx="164" cy="100" r="5" fill="#52525b"/>
+  <rect x="190" y="94" width="142" height="12" rx="6" fill="#27272a"/>
+
+  <!-- Code & Metrics inside window -->
+  <rect x="132" y="128" width="110" height="14" rx="7" fill="#f97316"/>
+  <rect x="132" y="152" width="184" height="10" rx="5" fill="#3f3f46"/>
+  <rect x="132" y="172" width="152" height="10" rx="5" fill="#3f3f46"/>
+  <rect x="132" y="196" width="88" height="32" rx="10" fill="#27272a" stroke="#f97316" stroke-width="1.5"/>
+  <text x="176" y="217" text-anchor="middle" fill="#ffffff" font-family="ui-monospace, monospace" font-size="13" font-weight="700">99.9%</text>
+  <rect x="232" y="196" width="100" height="32" rx="10" fill="#f97316"/>
+  <text x="282" y="217" text-anchor="middle" fill="#ffffff" font-family="ui-monospace, monospace" font-size="13" font-weight="700">Argon2id</text>
+
+  <!-- Secondary floating card -->
+  <rect x="196" y="228" width="214" height="96" rx="20" fill="#ffffff" stroke="#e5e7eb" stroke-width="2"/>
+  <rect x="218" y="250" width="44" height="44" rx="14" fill="#fff7ed" stroke="#f97316" stroke-width="2"/>
+  <path d="M233 272L238 277L249 266" stroke="#f97316" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="274" y="254" width="110" height="12" rx="6" fill="#171717"/>
+  <rect x="274" y="276" width="82" height="10" rx="5" fill="#9ca3af"/>
+</svg>

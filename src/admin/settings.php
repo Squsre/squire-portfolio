@@ -8,8 +8,8 @@ use App\Core\Security;
 use App\Core\Storage;
 
 const SITE_THEMES = [
-    'emerald-dark'  => 'زمردی شب (پیش‌فرض)',
-    'emerald-white' => 'سفید و سبز زمردی',
+    'emerald-dark'  => 'ذغالی و نارنجی (پیش‌فرض)',
+    'emerald-white' => 'حالت شب کامل',
 ];
 
 const SOCIAL_FIELDS = [

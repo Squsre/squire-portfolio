@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 440" fill="none" role="img" aria-label="امیرحسین رحمتی">
+  <defs>
+    <linearGradient id="shirtGrad" x1="210" y1="270" x2="210" y2="440" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#27272a"/>
+      <stop offset="100%" stop-color="#111113"/>
+    </linearGradient>
+    <linearGradient id="accentGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fb923c"/>
+      <stop offset="100%" stop-color="#ea580c"/>
+    </linearGradient>
+    <linearGradient id="skinGrad" x1="210" y1="90" x2="210" y2="265" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#f6cfb2"/>
+      <stop offset="100%" stop-color="#e5b18d"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Subtle floating code / AI badges -->
+  <g opacity="0.92">
+    <rect x="26" y="146" width="84" height="36" rx="18" fill="#171717" stroke="#f97316" stroke-width="1.5"/>
+    <text x="68" y="169" text-anchor="middle" fill="#ffffff" font-family="ui-monospace, monospace" font-size="13" font-weight="700">&lt;API /&gt;</text>
+  </g>
+  <g opacity="0.92">
+    <rect x="308" y="120" width="84" height="36" rx="18" fill="#171717" stroke="#f97316" stroke-width="1.5"/>
+    <text x="350" y="143" text-anchor="middle" fill="#fb923c" font-family="ui-monospace, monospace" font-size="13" font-weight="700">AI · Core</text>
+  </g>
+
+  <!-- Shoulders & Torso -->
+  <path d="M84 440C84 352 128 294 210 294C292 294 336 352 336 440H84Z" fill="url(#shirtGrad)"/>
+  <!-- Jacket collar / lapel lines -->
+  <path d="M168 298L210 374L252 298" stroke="#f97316" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M180 296L210 342L240 296" fill="#18181b"/>
+  <!-- Inner tee -->
+  <path d="M178 296C190 314 230 314 242 296H178Z" fill="#f97316" opacity="0.9"/>
+
+  <!-- Crossed arms silhouette detail -->
+  <path d="M108 386C146 364 274 364 312 386" stroke="#3f3f46" stroke-width="4" stroke-linecap="round"/>
+  <path d="M126 416C174 398 246 398 294 416" stroke="#27272a" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- Neck -->
+  <rect x="186" y="240" width="48" height="62" rx="22" fill="#dfb08f"/>
+  <path d="M186 260C200 272 220 272 234 260" fill="#cfa07e" opacity="0.5"/>
+
+  <!-- Ears -->
+  <ellipse cx="144" cy="186" rx="11" ry="18" fill="#e5b18d"/>
+  <ellipse cx="276" cy="186" rx="11" ry="18" fill="#e5b18d"/>
+
+  <!-- Head -->
+  <rect x="148" y="96" width="124" height="158" rx="60" fill="url(#skinGrad)"/>
+
+  <!-- Hair -->
+  <path d="M144 166C140 112 168 68 216 68C262 68 282 104 276 164C272 132 256 116 232 114C204 112 178 122 162 132C152 138 148 150 144 166Z" fill="#18181b"/>
+  <path d="M168 86C188 64 238 62 262 92C242 82 204 82 168 86Z" fill="#27272a"/>
+
+  <!-- Eyebrows -->
+  <path d="M168 154C176 148 188 148 196 153" stroke="#18181b" stroke-width="4.5" stroke-linecap="round"/>
+  <path d="M224 153C232 148 244 148 252 154" stroke="#18181b" stroke-width="4.5" stroke-linecap="round"/>
+
+  <!-- Modern Glasses -->
+  <rect x="160" y="160" width="42" height="30" rx="10" stroke="#18181b" stroke-width="3.5" fill="#ffffff" fill-opacity="0.18"/>
+  <rect x="218" y="160" width="42" height="30" rx="10" stroke="#18181b" stroke-width="3.5" fill="#ffffff" fill-opacity="0.18"/>
+  <path d="M202 173H218" stroke="#18181b" stroke-width="3.5" stroke-linecap="round"/>
+  <path d="M148 172H160" stroke="#18181b" stroke-width="3"/>
+  <path d="M260 172H272" stroke="#18181b" stroke-width="3"/>
+
+  <!-- Eyes -->
+  <circle cx="181" cy="175" r="4.5" fill="#18181b"/>
+  <circle cx="239" cy="175" r="4.5" fill="#18181b"/>
+  <circle cx="182.5" cy="173.5" r="1.5" fill="#ffffff"/>
+  <circle cx="240.5" cy="173.5" r="1.5" fill="#ffffff"/>
+
+  <!-- Nose -->
+  <path d="M210 176V198C210 202 206 205 202 204" stroke="#c89270" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- Beard & Friendly Smile -->
+  <path d="M150 202C152 240 178 260 210 260C242 260 268 240 270 202C264 218 248 228 210 228C172 228 156 218 150 202Z" fill="#27272a" opacity="0.22"/>
+  <path d="M192 218C202 228 218 228 228 218" stroke="#ffffff" stroke-width="4.5" stroke-linecap="round"/>
+  <path d="M190 216C202 230 218 230 230 216" stroke="#8a4b32" stroke-width="2" stroke-linecap="round"/>
+
+  <!-- Subtle orange spark lines top-left -->
+  <path d="M126 98L114 86M136 82L134 66M116 116L100 112" stroke="#f97316" stroke-width="3" stroke-linecap="round"/>
+</svg>

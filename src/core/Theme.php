@@ -27,12 +27,12 @@ final class Theme
 
     public const THEMES = [
         'emerald-dark' => [
-            'label' => 'زمردی شب',
-            'hint'  => 'تم اصلی',
+            'label' => 'ذغالی و نارنجی',
+            'hint'  => 'طرح اصلی',
         ],
         'emerald-white' => [
-            'label' => 'سفید و سبز زمردی',
-            'hint'  => 'حالت روشن',
+            'label' => 'حالت شب کامل',
+            'hint'  => 'تیره یکدست',
         ],
     ];
 

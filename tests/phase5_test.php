@@ -175,12 +175,13 @@ try {
     $t->equals('site.css served', 200, $css['status']);
     $themeBlocks = preg_match_all('/\[data-theme="[a-z-]+"\]\s*\{/', $css['body']);
     $t->equals('css defines exactly two theme blocks', 2, $themeBlocks);
-    $t->ok('css defines emerald palette tokens', str_contains($css['body'], '#043927') && str_contains($css['body'], '#b69148'));
+    $t->ok('css defines orange & charcoal signature tokens', str_contains($css['body'], '#f97316') && str_contains($css['body'], '#171717'));
     $t->ok('css defines dark theme tokens', str_contains($css['body'], '[data-theme="emerald-dark"]'));
     $t->ok('css has no royal-ivory block', !str_contains($css['body'], 'royal-ivory'));
     $t->ok('css has no monochrome block', !str_contains($css['body'], 'monochrome-classic'));
     $t->ok('css uses the local Vazirmatn font', str_contains($css['body'], 'Vazirmatn-Regular.woff2'));
-    $t->ok('css has classic serif-free hierarchy (h1/h2 rules)', str_contains($css['body'], '.hero h1') || str_contains($css['body'], 'h1 {'));
+    $t->ok('css defines overflow-x hidden for mobile safety', str_contains($css['body'], 'overflow-x: hidden'));
+    $t->ok('css has redesigned hero and pill navbar rules', str_contains($css['body'], '.hero-top h1') && str_contains($css['body'], '.header-pill'));
 
     $js = ui_http_get('/assets/theme.js');
     $t->equals('theme.js served', 200, $js['status']);
@@ -359,7 +360,9 @@ try {
     $t->ok('CSP forbids inline styles', !str_contains($csp, "style-src 'unsafe-inline'"));
     $t->ok('CSP allows self-hosted assets', str_contains($csp, "script-src 'self'") && str_contains($csp, "style-src 'self'"));
 
-    $t->ok('header exposes the theme switcher', str_contains($home['body'], 'class="theme-switch"'));
+    $t->ok('header exposes the pill navbar and theme switcher', str_contains($home['body'], 'class="header-pill"') && str_contains($home['body'], 'class="theme-switch"'));
+    $t->ok('home has unique h1', substr_count($home['body'], '<h1') === 1);
+    $t->ok('home renders hero, services, timeline, and why-me sections', str_contains($home['body'], 'class="hero-stage"') && str_contains($home['body'], 'class="dark-band"') && str_contains($home['body'], 'class="timeline-list"') && str_contains($home['body'], 'class="why-band"'));
     $t->ok('footer has four columns', substr_count($home['body'], 'class="footer-col"') === 4);
     $t->ok('footer shows the Jalali year', preg_match('/© [۰-۹]{4}/u', $home['body']) === 1);
     $t->ok('posts use Jalali month names', str_contains($pages['/blog/ui-test-post'], 'فروردین'));

@@ -1,39 +1,29 @@
 <?php
 declare(strict_types=1);
 
-use App\Core\Security;
+use App\Core\Theme;
 
-$nonce = Security::cspNonce();
+$theme      = Theme::resolve();
+$cssVersion = is_file(SRC_PATH . '/assets/site.css') ? (string) filemtime(SRC_PATH . '/assets/site.css') : '1';
 ?>
 <!DOCTYPE html>
-<html lang="fa" dir="rtl">
+<html lang="fa" dir="rtl" data-theme="<?= e($theme) ?>">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>صفحه پیدا نشد</title>
-<style nonce="<?= e($nonce) ?>">
-    body {
-        margin: 0;
-        min-height: 100vh;
-        display: grid;
-        place-items: center;
-        background: #0b0f16;
-        color: #e7edf5;
-        font-family: "Vazirmatn", "IRANSans", "Segoe UI", Tahoma, sans-serif;
-        text-align: center;
-    }
-    .box { padding: 24px; }
-    .code { font-size: 64px; font-weight: 700; color: #5aa9ff; line-height: 1; }
-    p { color: #8fa1b6; }
-    a { color: #38d39f; text-decoration: none; }
-</style>
+<title>صفحه پیدا نشد | squire.ir</title>
+<link rel="stylesheet" href="/assets/site.css?v=<?= e($cssVersion) ?>">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
 </head>
-<body>
-<div class="box">
-    <div class="code">404</div>
-    <p>صفحه‌ای که دنبال آن هستید وجود ندارد.</p>
-    <p><a href="/">بازگشت به خانه</a></p>
-</div>
+<body class="site">
+<main class="container site-main">
+    <div class="error-card">
+        <div class="error-code">۴۰۴</div>
+        <h1>صفحه‌ای که دنبال آن هستید وجود ندارد</h1>
+        <p class="lead">نشانی واردشده ممکن است جابه‌جا شده یا حذف شده باشد.</p>
+        <p><a class="btn btn-primary" href="/">بازگشت به صفحه اصلی</a></p>
+    </div>
+</main>
 </body>
 </html>

@@ -10,12 +10,12 @@ return [
     'run'   => static function (PDO $pdo): void {
         $settings = [
             // --- Profile ---------------------------------------------------
-            ['profile.full_name',    'نام و نام خانوادگی',            'profile'],
-            ['profile.job_title',    'توسعه‌دهنده فول‌استک و بازی‌ساز', 'profile'],
-            ['profile.short_bio',    'برنامه‌نویس بک‌اند، توسعه‌دهنده بازی و سازنده تجربه‌های وب.', 'profile'],
-            ['profile.long_bio',     'من با PHP، Python و موتورهای بازیسازی کار می‌کنم؛ تمرکز اصلی‌ام ساخت محصولات پایدار، امن و سریع است. این متن نمونه است و از پنل مدیریت قابل ویرایش خواهد بود.', 'profile'],
+            ['profile.full_name',    'امیرحسین رحمتی',                'profile'],
+            ['profile.job_title',    'توسعه‌دهنده بک‌اند، هوش مصنوعی و محصولات دیجیتال', 'profile'],
+            ['profile.short_bio',    'طراحی و پیاده‌سازی سیستم‌های بک‌اند، سرویس‌های هوش مصنوعی و محصولات دیجیتال با تمرکز بر امنیت، مقیاس‌پذیری و تجربه کاربری.', 'profile'],
+            ['profile.long_bio',     'من امیرحسین رحمتی هستم؛ توسعه‌دهنده بک‌اند، مهندس هوش مصنوعی و سازنده محصولات دیجیتال. تمرکز اصلی من طراحی معماری‌های امن و مقیاس‌پذیر با PHP، Python و MySQL و ترکیب آن‌ها با تجربه‌های کاربری مدرن و سریع است.', 'profile'],
             ['profile.location',     'ایران',                          'profile'],
-            ['profile.contact_email', 'hello@example.local',            'profile'],
+            ['profile.contact_email', 'hello@squire.ir',                'profile'],
 
             // --- Resume ----------------------------------------------------
             ['resume.pdf_path',      '',                               'resume'],
@@ -26,16 +26,16 @@ return [
             ['social.youtube',       'https://youtube.com/@yourchannel', 'social'],
             ['social.instagram',     'https://instagram.com/your_username', 'social'],
             ['social.bale',          'https://ble.ir/your_username',   'social'],
-            ['social.github',        'https://github.com/your_username', 'social'],
+            ['social.github',        'https://github.com/Squsre',      'social'],
 
             // --- SEO -------------------------------------------------------
-            ['seo.default_title',    'وب‌سایت شخصی | رزومه و نمونه‌کار', 'seo'],
-            ['seo.default_description', 'رزومه، نمونه‌کارها و نوشته‌های فنی درباره برنامه‌نویسی، توسعه بازی و ساخت محصولات وب.', 'seo'],
-            ['seo.keywords',         'برنامه‌نویس, توسعه‌دهنده, PHP, بازی‌سازی, نمونه‌کار', 'seo'],
+            ['seo.default_title',    'امیرحسین رحمتی | توسعه‌دهنده بک‌اند، هوش مصنوعی و محصولات دیجیتال', 'seo'],
+            ['seo.default_description', 'وب‌سایت شخصی امیرحسین رحمتی (squire.ir) — توسعه بک‌اند، هوش مصنوعی، محصولات دیجیتال، نمونه‌کارها، سوابق کاری و مقالات فنی.', 'seo'],
+            ['seo.keywords',         'امیرحسین رحمتی, squire, برنامه‌نویس بک‌اند, هوش مصنوعی, PHP, محصولات دیجیتال, نمونه‌کار', 'seo'],
             ['seo.og_image',         '',                               'seo'],
 
             // --- Site / theme ----------------------------------------------
-            ['site.title',           'وب‌سایت شخصی',                   'site'],
+            ['site.title',           'امیرحسین رحمتی',                'site'],
             ['site.active_theme',    'emerald-dark',                   'site'],
             ['site.posts_per_page',  '9',                              'site'],
         ];
