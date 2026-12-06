@@ -17,6 +17,7 @@ $job     = trim((string) ($profile['profile.job_title'] ?? '')) ?: 'توسعه�
 $longBio = trim((string) ($profile['profile.long_bio'] ?? ''));
 $email   = trim((string) ($profile['profile.contact_email'] ?? '')) ?: 'hello@squire.ir';
 $place   = trim((string) ($profile['profile.location'] ?? '')) ?: 'ایران';
+$validSocials = site_valid_socials();
 ?>
 <div class="container">
     <nav class="breadcrumb" aria-label="مسیر صفحه">
@@ -84,7 +85,7 @@ $place   = trim((string) ($profile['profile.location'] ?? '')) ?: 'ایران';
         </section>
     <?php endif; ?>
 
-    <?php if ($socials !== []): ?>
+    <?php if ($validSocials !== [] || $email !== ''): ?>
         <section class="contact-band" aria-labelledby="about-contact">
             <div>
                 <h2 id="about-contact">ارتباط با <span class="text-orange">من</span></h2>
@@ -92,12 +93,25 @@ $place   = trim((string) ($profile['profile.location'] ?? '')) ?: 'ایران';
             </div>
 
             <div class="contact-actions">
-                <ul class="social-list social-list--light">
-                    <?php foreach ($socials as $social): ?>
-                        <li><a href="<?= e($social['url']) ?>" target="_blank" rel="noopener nofollow"><?= e(mb_substr($social['name'], 0, 30)) ?></a></li>
-                    <?php endforeach; ?>
-                </ul>
-                <a class="btn btn-primary" href="mailto:<?= e($email) ?>"><?= e($email) ?></a>
+                <?php if ($validSocials !== []): ?>
+                    <ul class="social-icon-list social-icon-list--light">
+                        <?php foreach ($validSocials as $social): ?>
+                            <li>
+                                <a class="social-icon-btn"
+                                   href="<?= e($social['url']) ?>"
+                                   target="_blank"
+                                   rel="noopener nofollow"
+                                   aria-label="<?= e($social['name']) ?>"
+                                   title="<?= e($social['name']) ?>">
+                                    <?= site_social_svg($social['key']) ?>
+                                </a>
+                            </li>
+                        <?php endforeach; ?>
+                    </ul>
+                <?php endif; ?>
+                <?php if ($email !== ''): ?>
+                    <a class="btn btn-primary" href="mailto:<?= e($email) ?>"><?= e($email) ?></a>
+                <?php endif; ?>
             </div>
         </section>
     <?php endif; ?>

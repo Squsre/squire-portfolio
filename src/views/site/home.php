@@ -24,7 +24,7 @@ $bio      = $rawBio !== '' ? $rawBio : 'طراحی و پیاده‌سازی سی
 
 $email    = trim((string) ($profile['profile.contact_email'] ?? ''));
 $email    = $email !== '' ? $email : 'hello@squire.ir';
-$socials  = Settings::socialLinks();
+$socials  = site_valid_socials();
 
 $services = [
     [
@@ -373,10 +373,17 @@ $experiences = [
                 <a class="btn" href="/about">سوابق و مهارت‌ها</a>
             <?php endif; ?>
             <?php if ($socials !== []): ?>
-                <ul class="social-list social-list--light">
-                    <?php foreach (array_slice($socials, 0, 3) as $social): ?>
+                <ul class="social-icon-list social-icon-list--light">
+                    <?php foreach ($socials as $social): ?>
                         <li>
-                            <a href="<?= e($social['url']) ?>" target="_blank" rel="noopener nofollow"><?= e(mb_substr($social['name'], 0, 24)) ?></a>
+                            <a class="social-icon-btn"
+                               href="<?= e($social['url']) ?>"
+                               target="_blank"
+                               rel="noopener nofollow"
+                               aria-label="<?= e($social['name']) ?>"
+                               title="<?= e($social['name']) ?>">
+                                <?= site_social_svg($social['key']) ?>
+                            </a>
                         </li>
                     <?php endforeach; ?>
                 </ul>

@@ -247,7 +247,7 @@ button {
 .site-nav {
     display: flex;
     align-items: center;
-    gap: 4px;
+    gap: 2px;
 }
 
 .nav-link,
@@ -255,11 +255,12 @@ button {
     display: inline-flex;
     align-items: center;
     gap: 5px;
-    padding: 9px 16px;
+    padding: 8px 13px;
     border-radius: 9999px;
     color: #e4e4e7;
-    font-size: 14px;
+    font-size: 13.5px;
     font-weight: 500;
+    line-height: 1.5;
     list-style: none;
     cursor: pointer;
     white-space: nowrap;
@@ -283,39 +284,6 @@ button {
     color: #ffffff;
     font-weight: 700;
     box-shadow: 0 8px 20px -8px rgba(249, 115, 22, 0.85);
-}
-
-.nav-center-badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    padding: 6px 14px 6px 8px;
-    margin: 0 4px;
-    border-radius: 9999px;
-    background: rgba(255, 255, 255, 0.06);
-    border: 1px solid rgba(255, 255, 255, 0.12);
-    color: #ffffff;
-    font-size: 13px;
-    font-weight: 700;
-    white-space: nowrap;
-}
-
-.nav-center-badge:hover {
-    text-decoration: none;
-    background: rgba(249, 115, 22, 0.16);
-    border-color: var(--brand);
-}
-
-.nav-center-dot {
-    width: 24px;
-    height: 24px;
-    border-radius: 9999px;
-    background: var(--brand);
-    color: #ffffff;
-    display: grid;
-    place-items: center;
-    font-size: 12px;
-    font-weight: 700;
 }
 
 .nav-drop {
@@ -368,13 +336,15 @@ button {
     display: inline-flex;
     align-items: center;
     gap: 7px;
-    padding: 8px 13px;
+    padding: 8px 14px;
     border-radius: 9999px;
     background: rgba(255, 255, 255, 0.08);
     border: 1px solid rgba(255, 255, 255, 0.14);
     color: #f4f4f5;
     font-size: 13px;
     font-weight: 500;
+    line-height: 1.5;
+    white-space: nowrap;
     cursor: pointer;
 }
 
@@ -1111,18 +1081,18 @@ button {
 
 .timeline-list {
     position: relative;
-    max-width: 960px;
+    max-width: 880px;
     margin: 0 auto;
     display: flex;
     flex-direction: column;
-    gap: 32px;
+    gap: 34px;
 }
 
 .timeline-list::before {
     content: "";
     position: absolute;
-    top: 14px;
-    bottom: 14px;
+    top: 16px;
+    bottom: 16px;
     left: 50%;
     transform: translateX(-50%);
     border-inline-start: 2px dashed var(--line-strong);
@@ -1130,25 +1100,27 @@ button {
 
 .timeline-item {
     display: grid;
-    grid-template-columns: 1fr 48px 1fr;
+    grid-template-columns: minmax(0, 1fr) 48px minmax(0, 1.15fr);
     align-items: start;
-    gap: 20px;
+    gap: 24px;
 }
 
 .timeline-place {
-    text-align: start;
+    text-align: end;
     padding-top: 2px;
 }
 
 .timeline-place h3 {
     margin: 0 0 4px;
-    font-size: 18px;
+    font-size: 17.5px;
     font-weight: 700;
+    line-height: 1.45;
 }
 
 .timeline-period {
     color: var(--muted);
     font-size: 13.5px;
+    display: inline-block;
 }
 
 .timeline-node {
@@ -1156,7 +1128,7 @@ button {
     z-index: 2;
     width: 34px;
     height: 34px;
-    margin: 0 auto;
+    margin: 2px auto 0;
     border-radius: 9999px;
     border: 2px dashed var(--text);
     background: var(--bg);
@@ -1657,37 +1629,50 @@ button {
     margin-bottom: 6px;
 }
 
-.social-list {
+.social-icon-list {
     list-style: none;
     padding: 0;
-    margin: 0;
+    margin: 0 0 12px;
     display: flex;
     flex-wrap: wrap;
-    gap: 8px;
+    gap: 10px;
 }
 
-.social-list a {
+.social-icon-btn {
+    width: 42px;
+    height: 42px;
+    border-radius: 9999px;
     display: inline-flex;
     align-items: center;
-    padding: 6px 14px;
-    border-radius: 9999px;
+    justify-content: center;
     background: rgba(255, 255, 255, 0.08);
-    border: 1px solid rgba(255, 255, 255, 0.14);
-    color: inherit;
-    font-size: 13px;
-    font-weight: 500;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    color: #e4e4e7;
+    transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease, transform 0.18s ease;
 }
 
-.social-list a:hover {
+.social-icon-btn:hover {
+    background: var(--brand);
     border-color: var(--brand);
-    color: var(--brand);
+    color: #ffffff;
+    transform: translateY(-2px);
     text-decoration: none;
 }
 
-.social-list--light a {
+.social-icon-list--light {
+    margin: 0;
+}
+
+.social-icon-list--light .social-icon-btn {
     background: var(--surface);
     border-color: var(--line-strong);
     color: var(--text);
+}
+
+.social-icon-list--light .social-icon-btn:hover {
+    background: var(--brand);
+    border-color: var(--brand);
+    color: #ffffff;
 }
 
 /* ------------------------------------------- dark footer (4 columns) -------- */
@@ -1821,13 +1806,9 @@ button {
     }
 }
 
-@media (max-width: 960px) {
+@media (max-width: 1040px) {
     .nav-toggle {
         display: inline-flex;
-    }
-
-    .nav-center-badge {
-        display: none;
     }
 
     .site-nav {
@@ -1874,17 +1855,19 @@ button {
 
     .timeline-item {
         grid-template-columns: 34px 1fr;
-        gap: 14px;
+        gap: 10px 14px;
     }
 
     .timeline-node {
         grid-column: 1;
         grid-row: 1 / span 2;
+        margin: 2px 0 0;
     }
 
     .timeline-place,
     .timeline-role {
         grid-column: 2;
+        text-align: start;
     }
 
     .services-grid,

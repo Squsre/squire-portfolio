@@ -12,7 +12,7 @@ $siteName     = Settings::siteName();
 $personName   = Settings::personName();
 $shortBio     = Settings::get('profile.short_bio', 'طراحی و پیاده‌سازی سیستم‌های بک‌اند، سرویس‌های هوش مصنوعی و محصولات دیجیتال.');
 $resumeUrl    = site_resume_url();
-$socials      = Settings::socialLinks();
+$socials      = site_valid_socials();
 $theme        = Theme::resolve();
 $defaultTheme = Theme::configured();
 $themes       = Theme::all();
@@ -72,10 +72,7 @@ $monogram   = mb_strtoupper(mb_substr($personName, 0, 1), 'UTF-8');
                     </div>
                 </details>
 
-                <a class="nav-center-badge" href="/about">
-                    <span class="nav-center-dot" aria-hidden="true">S</span>
-                    <span>رزومه و سوابق</span>
-                </a>
+                <a class="nav-link" href="/#experience">رزومه و سوابق</a>
 
                 <a class="nav-link <?= $isCurrent('/blog') ? 'is-current' : '' ?>" href="/blog">وبلاگ</a>
                 <a class="nav-link <?= $isCurrent('/about') ? 'is-current' : '' ?>" href="/about">درباره من</a>
@@ -157,17 +154,34 @@ $monogram   = mb_strtoupper(mb_substr($personName, 0, 1), 'UTF-8');
 
             <div class="footer-col">
                 <h3>ارتباط و شبکه‌ها</h3>
-                <?php if ($socials !== []): ?>
-                    <ul class="social-list">
+                <?php $email = trim(Settings::get('profile.contact_email', 'hello@squire.ir')); ?>
+                <?php if ($socials !== [] || $email !== ''): ?>
+                    <ul class="social-icon-list">
                         <?php foreach ($socials as $social): ?>
                             <li>
-                                <a href="<?= e($social['url']) ?>" target="_blank" rel="noopener nofollow"><?= e(mb_substr($social['name'], 0, 30)) ?></a>
+                                <a class="social-icon-btn"
+                                   href="<?= e($social['url']) ?>"
+                                   target="_blank"
+                                   rel="noopener nofollow"
+                                   aria-label="<?= e($social['name']) ?>"
+                                   title="<?= e($social['name']) ?>">
+                                    <?= site_social_svg($social['key']) ?>
+                                </a>
                             </li>
                         <?php endforeach; ?>
+                        <?php if ($email !== '' && filter_var($email, FILTER_VALIDATE_EMAIL) !== false): ?>
+                            <li>
+                                <a class="social-icon-btn"
+                                   href="mailto:<?= e($email) ?>"
+                                   aria-label="ایمیل: <?= e($email) ?>"
+                                   title="<?= e($email) ?>">
+                                    <?= site_social_svg('email') ?>
+                                </a>
+                            </li>
+                        <?php endif; ?>
                     </ul>
                 <?php endif; ?>
 
-                <?php $email = Settings::get('profile.contact_email', 'hello@squire.ir'); ?>
                 <?php if ($email !== ''): ?>
                     <p class="footer-mail"><a href="mailto:<?= e($email) ?>"><?= e($email) ?></a></p>
                 <?php endif; ?>
