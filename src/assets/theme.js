@@ -130,15 +130,92 @@
         });
     }
 
+    function initReveal() {
+        if (!('IntersectionObserver' in window)) {
+            return;
+        }
+
+        if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            return;
+        }
+
+        var selectors = [
+            '.hero-quote-card',
+            '.hero-metric',
+            '.service-card',
+            '.skill-card',
+            '.timeline-item',
+            '.why-band',
+            '.section-head',
+            '.card',
+            '.empty-state',
+            '.contact-band',
+            '.article-head',
+            '.article-cover',
+            '.article-lead'
+        ];
+
+        var targets = Array.prototype.slice.call(document.querySelectorAll(selectors.join(',')));
+
+        if (targets.length === 0) {
+            return;
+        }
+
+        var vh = window.innerHeight || document.documentElement.clientHeight || 800;
+
+        targets.forEach(function (el) {
+            el.setAttribute('data-reveal', '');
+            var rect = el.getBoundingClientRect();
+
+            if (rect.top < vh * 0.96 && rect.bottom > 0) {
+                el.classList.add('is-visible');
+            }
+        });
+
+        root.classList.add('has-reveal');
+
+        var observer = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+                var el = entry.target;
+
+                if (entry.isIntersecting) {
+                    el.classList.add('is-visible');
+                    return;
+                }
+
+                var currentVh = window.innerHeight || document.documentElement.clientHeight || 800;
+                var rect = entry.boundingClientRect;
+
+                // Reset only when cleanly scrolled past so scrolling back up/down replays smoothly
+                if (rect.top > currentVh + 30) {
+                    el.setAttribute('data-reveal-dir', 'down');
+                    el.classList.remove('is-visible');
+                } else if (rect.bottom < -30) {
+                    el.setAttribute('data-reveal-dir', 'up');
+                    el.classList.remove('is-visible');
+                }
+            });
+        }, {
+            threshold: 0.05,
+            rootMargin: '40px 0px 40px 0px'
+        });
+
+        targets.forEach(function (el) {
+            observer.observe(el);
+        });
+    }
+
     if (document.readyState === 'loading') {
         document.addEventListener('DOMContentLoaded', function () {
             initThemes();
             initNav();
             initDetails();
+            initReveal();
         });
     } else {
         initThemes();
         initNav();
         initDetails();
+        initReveal();
     }
 })();

@@ -1108,6 +1108,8 @@ button {
 .timeline-place {
     text-align: end;
     padding-top: 2px;
+    min-width: 0;
+    overflow-wrap: break-word;
 }
 
 .timeline-place h3 {
@@ -1146,6 +1148,11 @@ button {
 
 .timeline-item:nth-child(even) .timeline-node::after {
     background: #1d2432;
+}
+
+.timeline-role {
+    min-width: 0;
+    overflow-wrap: break-word;
 }
 
 .timeline-role h4 {
@@ -1770,12 +1777,44 @@ button {
     margin-bottom: 12px;
 }
 
+/* ------------------------------------------- scroll reveal animations ------- */
+html.has-reveal [data-reveal] {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1), transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: opacity, transform;
+}
+
+html.has-reveal [data-reveal][data-reveal-dir="up"] {
+    transform: translateY(-16px);
+}
+
+html.has-reveal [data-reveal].is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html.has-reveal [data-reveal],
+    html.has-reveal [data-reveal][data-reveal-dir="up"] {
+        opacity: 1;
+        transform: none;
+        transition: none;
+        will-change: auto;
+    }
+}
+
 /* ------------------------------------------- responsive breakpoints --------- */
 @media (max-width: 1024px) {
+    .hero-stage {
+        padding-bottom: 36px;
+    }
+
     .hero-grid {
         grid-template-columns: 1fr;
         justify-items: center;
         text-align: center;
+        gap: 22px;
     }
 
     .hero-quote-card,
@@ -1784,6 +1823,13 @@ button {
         text-align: center;
         max-width: 440px;
         width: 100%;
+        min-width: 0;
+    }
+
+    .hero-metric {
+        margin-top: 8px;
+        margin-bottom: 10px;
+        padding: 20px 22px;
     }
 
     .services-grid,
@@ -1847,27 +1893,72 @@ button {
 }
 
 @media (max-width: 768px) {
+    .hero-stage {
+        padding-top: 20px;
+        padding-bottom: 40px;
+    }
+
+    .hero-center {
+        min-height: 290px;
+    }
+
+    .hero-cta-pill {
+        margin-bottom: 10px;
+    }
+
+    .hero-metric {
+        margin-top: 10px;
+        margin-bottom: 12px;
+    }
+
+    .timeline-list {
+        gap: 20px;
+    }
+
     .timeline-list::before {
         left: auto;
-        inset-inline-start: 16px;
+        inset-inline-start: 15px;
+        top: 22px;
+        bottom: 22px;
         transform: none;
     }
 
     .timeline-item {
-        grid-template-columns: 34px 1fr;
-        gap: 10px 14px;
+        grid-template-columns: 32px minmax(0, 1fr);
+        gap: 6px 14px;
+        align-items: start;
     }
 
     .timeline-node {
         grid-column: 1;
         grid-row: 1 / span 2;
+        width: 32px;
+        height: 32px;
         margin: 2px 0 0;
+    }
+
+    .timeline-node::after {
+        width: 15px;
+        height: 15px;
     }
 
     .timeline-place,
     .timeline-role {
         grid-column: 2;
         text-align: start;
+        min-width: 0;
+        max-width: 100%;
+        overflow-wrap: break-word;
+    }
+
+    .timeline-place {
+        grid-row: 1;
+        padding-top: 0;
+    }
+
+    .timeline-role {
+        grid-row: 2;
+        padding-bottom: 4px;
     }
 
     .services-grid,
